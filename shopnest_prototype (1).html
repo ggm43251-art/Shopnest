@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopNest — Smart Shopping</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e7eaf0;--bg:#f6f8fc;--brand:#5b55e7;--brand2:#4338ca;--good:#07845b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:22px;letter-spacing:-.7px;color:var(--brand)}.logo span{color:#172033}
+.search{flex:1;min-width:210px;display:flex;gap:8px}.search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;min-width:0}.search button,.btn{border:0;background:var(--brand);color:#fff;padding:11px 16px;border-radius:11px;font-weight:700;cursor:pointer}.search button:hover,.btn:hover{background:var(--brand2)}
+main{max-width:1100px;margin:24px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#24205e,#655fea);color:white;padding:26px;border-radius:20px;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px}.hero p{margin:0;color:#e3e2ff}.hero .tag{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:9px 13px;white-space:nowrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 14px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:21px}.toolbar select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.pic{height:150px;background:#eef0ff;display:grid;place-items:center;font-size:56px}.info{padding:13px}.name{font-weight:750}.price{font-size:21px;font-weight:850;margin:6px 0}.meta{color:var(--muted);font-size:12px}.stars{color:#e49a18;font-weight:750}.card button{width:100%;margin-top:10px}
+.section{margin-top:28px}.section h2{font-size:21px;margin:0 0 12px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.tier{border:1px solid var(--line);border-radius:12px;padding:12px}.tier b{display:block}.tier strong{font-size:18px}.tier small{color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.rule{padding:12px;background:#f8f9ff;border-radius:10px}.pill{display:inline-block;background:#e9f8f1;color:var(--good);padding:4px 8px;border-radius:20px;font-size:12px;font-weight:750}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 20px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.hero{display:block}.hero .tag{display:inline-block;margin-top:14px}.grid{gap:9px}.pic{height:120px}.info{padding:10px}.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo">Shop<span>Nest</span></div>
+  <form class="search" id="searchForm"><input id="search" placeholder="Search products, e.g. headphones" aria-label="Search products"><button>Search</button></form>
+  <select id="country" aria-label="Select country" style="padding:11px;border:1px solid #e7eaf0;border-radius:10px;background:white;font:inherit">
+    <option value="IN">🇮🇳 India · INR</option><option value="US">🇺🇸 United States · USD</option><option value="GB">🇬🇧 United Kingdom · GBP</option><option value="AE">🇦🇪 UAE · AED</option><option value="BD">🇧🇩 Bangladesh · BDT</option>
+  </select>
+  <select id="language" aria-label="Select language" style="padding:11px;border:1px solid #e7eaf0;border-radius:10px;background:white;font:inherit"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="es">Español</option></select>
+  <button class="btn" onclick="document.getElementById('login').scrollIntoView({behavior:'smooth'})">Login</button>
+  <button class="btn" onclick="document.getElementById('seller').scrollIntoView({behavior:'smooth'})">Seller area</button>
+</div></header>
+<main>
+  <section class="hero"><div><h1>Find more. Pay fairly.</h1><p>Compare sellers, discover popular products and shop with clear pricing.</p></div><div class="tag">Platform fee: ₹0 · Seller commission: 0%</div></section>
+  <div class="toolbar"><h2 id="heading">Popular products</h2><select id="sort" aria-label="Sort products"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="sales">Best selling</option></select></div>
+  <div class="grid" id="products"></div>
+  <section class="section" id="login"><h2>Mobile login</h2><div class="panel" style="max-width:560px"><p style="margin-top:0;color:#667085">Choose your country and enter your mobile number. This is a visual prototype; real OTP delivery needs a verified SMS provider and backend.</p><form id="loginForm" style="display:flex;gap:9px;flex-wrap:wrap"><select id="loginCountry" style="padding:11px;border:1px solid #e7eaf0;border-radius:9px;font:inherit"><option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+880">🇧🇩 +880</option></select><input id="mobile" type="tel" required placeholder="Mobile number" style="flex:1;min-width:160px;padding:11px;border:1px solid #e7eaf0;border-radius:9px;font:inherit"><button class="btn">Continue</button></form><p id="loginMsg" class="meta" aria-live="polite"></p></div></section>
+  <section class="section"><h2>How recommendations work</h2><div class="panel"><div class="rules">
+    <div class="rule"><b>Popular and trusted first</b><br><small>Sales, verified ratings, quality signals and complaint/return rates contribute to ranking.</small></div>
+    <div class="rule"><b>Seller membership</b><br><small>Higher tiers can receive additional visibility, but do not override product safety or trust checks.</small></div>
+    <div class="rule"><b>2–4 seller suggestions</b><br><small>For the same product, the demo rotates a small selection of eligible sellers.</small></div>
+    <div class="rule"><b>Weekly refresh</b><br><small>Recommendation scores are scheduled to refresh every 7 days. Live stock and orders should update in real time in a production system.</small></div>
+  </div></div></section>
+  <section class="section" id="seller"><h2>Seller membership</h2><div class="panel"><p style="margin-top:0;color:#667085">Illustrative monthly plans. Membership is optional; free sellers can still be discovered.</p><div class="tiers">
+    <div class="tier"><b>Level 1</b><strong>₹499</strong><small>/ month</small></div>
+    <div class="tier"><b>Level 2</b><strong>₹999</strong><small>/ month</small></div>
+    <div class="tier"><b>Level 3</b><strong>₹1,999</strong><small>/ month</small></div>
+    <div class="tier"><b>Level 4</b><strong>₹3,999</strong><small>/ month</small></div>
+    <div class="tier"><b>Level 5</b><strong>₹7,999</strong><small>/ month</small></div>
+  </div><p><span class="pill">Proposed transaction charge: 0.1%</span> <span class="meta">₹1 per ₹1,000 transaction. Payment gateway fees, taxes and delivery costs may be separate.</span></p></div></section>
+  <section class="section"><h2>Seller listing demo</h2><div class="panel">
+    <form id="addForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+      <input id="newName" required placeholder="Product name" style="padding:11px;border:1px solid #e7eaf0;border-radius:9px">
+      <input id="newPrice" required type="number" min="1" placeholder="Price ₹" style="padding:11px;border:1px solid #e7eaf0;border-radius:9px">
+      <select id="newTier" style="padding:11px;border:1px solid #e7eaf0;border-radius:9px"><option value="0">Free seller</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
+      <button class="btn">Add demo listing</button>
+    </form><p class="meta">This is a local demo only. Listings are not saved to a server and cannot accept real orders or payments.</p>
+  </div></section>
+</main>
+<footer>ShopNest prototype · Sample products and seller data · Not a live marketplace</footer>
+<script>
+const data=[
+ {name:"Wireless headphones",price:1499,sales:940,rating:4.8,tier:5,quality:95,emoji:"🎧",seller:"SoundHub"},
+ {name:"Wireless headphones",price:1299,sales:510,rating:4.6,tier:2,quality:91,emoji:"🎧",seller:"Tech Corner"},
+ {name:"Wireless headphones",price:1599,sales:1200,rating:4.9,tier:4,quality:97,emoji:"🎧",seller:"Audio World"},
+ {name:"Wireless headphones",price:1399,sales:720,rating:4.7,tier:0,quality:93,emoji:"🎧",seller:"Value Store"},
+ {name:"Smart watch",price:2199,sales:680,rating:4.7,tier:3,quality:92,emoji:"⌚",seller:"Gadget Point"},
+ {name:"Smart watch",price:1999,sales:830,rating:4.8,tier:1,quality:94,emoji:"⌚",seller:"Daily Deals"},
+ {name:"Backpack",price:899,sales:1500,rating:4.9,tier:2,quality:96,emoji:"🎒",seller:"Carry Co."},
+ {name:"Running shoes",price:1799,sales:1100,rating:4.8,tier:5,quality:95,emoji:"👟",seller:"StepUp"},
+ {name:"Desk lamp",price:699,sales:390,rating:4.5,tier:0,quality:88,emoji:"💡",seller:"Home Bright"},
+ {name:"Bluetooth speaker",price:1199,sales:770,rating:4.7,tier:3,quality:93,emoji:"🔊",seller:"SoundHub"}
+];
+let query="";
+const countryInfo={IN:{currency:"₹",code:"IN"},US:{currency:"$",code:"US"},GB:{currency:"£",code:"GB"},AE:{currency:"د.إ",code:"AE"},BD:{currency:"৳",code:"BD"}};
+// Sample catalog is tagged by seller country to demonstrate local-first recommendations.
+const sellerCountries={"SoundHub":"US","Tech Corner":"IN","Audio World":"US","Value Store":"IN","Gadget Point":"IN","Daily Deals":"US","Carry Co.":"IN","StepUp":"US","Home Bright":"IN"};
+data.forEach(p=>p.country=sellerCountries[p.seller]||"IN");
+function score(p){return p.sales*.003+p.rating*12+p.quality*.12+p.tier*5}
+function render(){
+ const country=document.getElementById("country").value;
+ let filtered=data.filter(p=>p.name.toLowerCase().includes(query));
+ // Local-country sellers appear first; international sellers remain visible as alternatives.
+ filtered.sort((a,b)=>(b.country===country)-(a.country===country));
+ const mode=document.getElementById("sort").value;
+ if(mode==="low")filtered.sort((a,b)=>a.price-b.price);
+ else if(mode==="high")filtered.sort((a,b)=>b.price-a.price);
+ else if(mode==="sales")filtered.sort((a,b)=>b.sales-a.sales);
+ else filtered.sort((a,b)=>((b.country===country)-(a.country===country)) || score(b)-score(a));
+ document.getElementById("heading").textContent=query?`Results for “${query}”`:"Popular products";
+ document.getElementById("products").innerHTML=filtered.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><div class="name">${p.name}</div><div class="price">${countryInfo[country].currency}${p.price.toLocaleString()}</div><div class="stars">★ ${p.rating.toFixed(1)} · ${p.sales.toLocaleString()} sales</div><div class="meta">${p.seller} · ${p.country===country?"Local seller":"International seller"} · ${p.tier?"Level "+p.tier:"Free seller"}</div><button class="btn" onclick="showSellers('${p.name.replace(/'/g,"")}')">View sellers</button></div></article>`).join("")||"<p>No matching products. Try another search.</p>";
+}
+function showSellers(name){
+ const same=data.filter(p=>p.name===name).sort((a,b)=>score(b)-score(a));
+ // Weighted random selection: membership and quality improve odds; no seller is guaranteed.
+ const chosen=[];
+ while(chosen.length<Math.min(4,same.length)){
+   const pool=same.filter(x=>!chosen.includes(x));
+   const weights=pool.map(x=>1+x.tier*.55+x.rating*.25+x.quality/100);
+   let r=Math.random()*weights.reduce((a,b)=>a+b,0),idx=0;
+   while(r>weights[idx])r-=weights[idx++];
+   chosen.push(pool[Math.min(idx,pool.length-1)]);
+ }
+ alert("Suggested sellers for "+name+":\n"+chosen.map(x=>x.seller+" — ₹"+x.price+" (Level "+x.tier+", ★"+x.rating+")").join("\n")+"\n\nDemo selection only.");
+}
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("search").value.trim().toLowerCase();render()});
+document.getElementById("sort").addEventListener("change",render);
+document.getElementById("country").addEventListener("change",()=>{document.getElementById("loginCountry").value=({IN:"+91",US:"+1",GB:"+44",AE:"+971",BD:"+880"})[document.getElementById("country").value];render()});
+document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("loginMsg").textContent="Prototype only: connect an OTP/SMS provider and backend to enable secure login."});
+document.getElementById("language").addEventListener("change",e=>{document.documentElement.lang=e.target.value;alert("Language preference selected. Full translations will be connected in the production version.")});
+document.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();data.push({name:document.getElementById("newName").value.trim(),price:Number(document.getElementById("newPrice").value),sales:0,rating:0,tier:Number(document.getElementById("newTier").value),quality:50,emoji:"📦",seller:"New demo seller"});e.target.reset();query="";document.getElementById("search").value="";render();alert("Demo listing added on this page.")});
+render();
+</script>
+</body></html>
